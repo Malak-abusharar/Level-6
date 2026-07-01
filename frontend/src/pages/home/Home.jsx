@@ -1,13 +1,18 @@
 import "./Home.css";
+import React from "react";
 import { Typography, Button, Stack } from "@mui/material";
 import { useTheme } from "@mui/material/styles";
 import Card from "@mui/material/Card";
 import CardMedia from "@mui/material/CardMedia";
 import CardContent from "@mui/material/CardContent";
 import CardActions from "@mui/material/CardActions";
+import { useGetproductByNameQuery } from '../../Redux/productApi'
+
 const receviedDateFromAPI = [{}, {}, {}, {}];
 
 const Home = () => {
+    const { data, error, isLoading } = useGetproductByNameQuery()
+    console.log(data)
   const theme = useTheme();
 
   return (
