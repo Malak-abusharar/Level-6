@@ -46,7 +46,7 @@ const Cart = () => {
             <Add />
           </IconButton>
 
-          <StyledBadge badgeContent={1} color="secondary" />
+          <StyledBadge badgeContent={item.quantity} color="secondary" />
 
           <IconButton sx={{ color: "#1976d2", mr: "10px" }} 
           onClick={() => {dispatch(decreaseQuantity(item))}}>
@@ -83,7 +83,7 @@ const Cart = () => {
     )}
 
       <Paper sx={{ width: "200px", mx: "auto", mt: "60px" }}>
-        <Typography align="center" p={2} variant="h6">
+        <Typography align="center" sx={{p: 2}} variant="h6">
           Cart Summary
         </Typography>
 
