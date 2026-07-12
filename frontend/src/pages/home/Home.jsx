@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { addProduct } from "../../Redux/cartSlice";
 import { Add, Remove } from "@mui/icons-material";
 import { decreaseQuantity, increaseQuantity } from "../../Redux/cartSlice";
+import { useNavigate } from "react-router-dom";
 
 const StyledBadge = styled(Badge)(({ theme }) => ({
   "& .MuiBadge-badge": {
@@ -19,20 +20,19 @@ const StyledBadge = styled(Badge)(({ theme }) => ({
 const Home = () => {
       // @ts-ignore
       const {selectedProducts, selectedProductsID} = useSelector((state) => state.cartt)
-  
+  const navigate = useNavigate();
     const dispatch = useDispatch()
     const { data, error, isLoading } = useGetproductByNameQuery()
+    console.log(data)
   const theme = useTheme();
-
-  const productQuanatity = (itemAPI) => {
-const myProduct = selectedProducts.find((itemUser) => {
-  return itemUser.id === itemAPI.id
-}
-)
-return myProduct.quantity
+  const productQuantity = (itemAPI) => {
+    const myProduct = selectedProducts.find((itemUser) => {
+      return itemUser.id === itemAPI.id
+    }
+    )
+    return myProduct.quantity 
   }
   
-
   if(isLoading){
     return(
         <Box sx={{ display: 'flex' }}>
@@ -61,6 +61,10 @@ return myProduct.quantity
               height="277"
               image={item.imageLink}
               alt="Paella dish"
+              onClick={() => {
+                navigate(`Product-Details/${item.id}`)
+              }
+              }
             />
             <CardContent>
               <Typography variant="body2" color="text.secondary">
@@ -77,7 +81,7 @@ return myProduct.quantity
             <Add fontSize="small"/>
           </IconButton>
 
-          <StyledBadge badgeContent={productQuanatity(item)} color="primary" />
+          <StyledBadge badgeContent={productQuantity(item)} color="primary" />
 
           <IconButton color="primary" sx={{mr: "10px" }} 
           onClick={() => {dispatch(decreaseQuantity(item))}}>
@@ -98,7 +102,7 @@ return myProduct.quantity
           
                 
               <Typography
-                sx={{mr: 1}}
+                mr={1}
                 variant="body1"
                 color={theme.palette.error.light}
               >
